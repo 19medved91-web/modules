@@ -1,0 +1,7 @@
+{
+    "Id": "hs6-pro", "Version": "1.0.0", "Api": 1,
+    "MinHost": "2.0.3", "EntryFile": "Medved.HS6Pro.dll",
+    "EntryType": "Medved.HS6.HeadsetModule",
+    "Requires": [], "UsbIds": ["10D6:4801"],
+    "Commands": ["status", "level", "mute", "eq", "processing", "audition", "stop", "voice", "voiceEq", "voiceSource", "soundSettings", "drivers"]
+}

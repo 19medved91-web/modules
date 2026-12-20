@@ -1,0 +1,30 @@
+HS6 Pro · Spatial audio measurements
+
+HRTF measurements: Bill Gardner and Keith Martin, MIT Media Laboratory (1994),
+"HRTF Measurements of a KEMAR Dummy-Head Microphone". Measurements may be
+used freely with acknowledgement. The input SOFA conversion is
+MIT_KEMAR_normal_pinna.sofa from https://github.com/hoene/libmysofa/tree/v1.3.5/share
+SHA-256: 2768ac841213a7ae11d1ea7fd0f25a69b39216102dc5dd913ea6ba0f0dc57e28
+source/extract_hrir.cpp uses TacAudio v0.7.10 importSofa() (libmysofa 1.3.5)
+and HrirSet::diffuseFieldEqualize() on the entire measured head at build time.
+This restores the processing used by the original 1.3.21 direct trial:
+common onset trimming, frontal 200 Hz..2 kHz gain calibration, diffuse-field
+correction, and measured horizontal directions. TacAudio's neutral room is dry.
+The release streams in 1.3.22 through 1.3.26 directly extracted raw HRIRs
+without that calibration and used +/-150 for both back-channel layouts.
+The 44.1/48 kHz filters have 1013/1024 taps, including the compensation tail.
+The generated coefficients are included in source/hrir.inc. No SOFA library or
+model file is needed to run.
+
+To regenerate hrir.inc, compile source/extract_hrir.cpp as C++20 with TacAudio's
+src on the include path. Link the same release/x64 TacAudio tac_sofa, tac_core,
+tac_mysofa and zlib static libraries. Run extract_hrir.exe with the source
+SOFA path followed by the path to source/hrir.inc.
+
+To reproduce the DLL, run source/build.cmd in a Visual Studio x64 developer prompt.
+For offline regression tests, run python source/verify_stream.py with NumPy.
+Optionally supply --first-trial followed by the 1.3.21 hs5-direct-positions.wav
+to compare the 7.1 stream against the four original directions, allowing for
+the original limiter's 48-sample lookahead. Both use a 128-sample FFT block.
+
+HS6 Pro uses a derived bank with symmetric spectral filtering and matched direction levels. See audio/calibrate.cjs.
